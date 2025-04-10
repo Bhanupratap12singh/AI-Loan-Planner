@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Loan Repayment Planner</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>AI Loan Repayment Planner</h1>
+        <p>Plan your loan repayment smarter using AI suggestions!</p>
+    </header>
+
+    <main>
+        <form action="/calculate" method="POST">
+            <label>Loan Amount (₹):</label>
+            <input type="number" name="loan_amount" step="0.01" required>
+
+            <label>Interest Rate (%):</label>
+            <input type="number" name="interest_rate" step="0.01" required>
+
+            <label>Monthly Income (₹):</label>
+            <input type="number" name="monthly_income" step="0.01" required>
+
+            <label>Loan Term (years):</label>
+            <input type="number" name="term_years" required>
+
+            <button type="submit">Calculate Best Strategy</button>
+        </form>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 AI Loan Planner | Made with ❤️ for your college project</p>
+    </footer>
+</body>
+</html>

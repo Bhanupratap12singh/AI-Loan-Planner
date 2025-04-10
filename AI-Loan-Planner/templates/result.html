@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Repayment Strategy Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Loan Repayment Strategy</h1>
+    </header>
+
+    <main>
+        <div class="result-box">
+            <p><strong>Monthly Payment:</strong> ₹{{ result.monthly_payment }}</p>
+            <p><strong>Total Payment:</strong> ₹{{ result.total_payment }}</p>
+            <p><strong>Total Interest:</strong> ₹{{ result.total_interest }}</p>
+            <p><strong>Suggested Strategy:</strong> {{ result.strategy }}</p>
+        </div>
+
+        <a href="/" class="back-btn">← Go Back</a>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 AI Loan Planner</p>
+    </footer>
+</body>
+</html>
