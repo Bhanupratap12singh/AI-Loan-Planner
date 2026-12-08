@@ -1,29 +1,109 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Repayment Strategy Result</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repayment Strategy Result - AI Loan Planner</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
     <header>
-        <h1>Loan Repayment Strategy</h1>
+        <div class="container">
+            <h1>Loan Repayment Strategy</h1>
+            <p>
+                ₹{{ "{:,.2f}".format(result.loan_amount) }} at {{ result.interest_rate }}% p.a.
+                for {{ result.term_years }} year{% if result.term_years != 1 %}s{% endif %}
+            </p>
+        </div>
     </header>
 
-    <main>
-        <div class="result-box">
-            <p><strong>Monthly Payment:</strong> ₹{{ result.monthly_payment }}</p>
-            <p><strong>Total Payment:</strong> ₹{{ result.total_payment }}</p>
-            <p><strong>Total Interest:</strong> ₹{{ result.total_interest }}</p>
-            <p><strong>Suggested Strategy:</strong> {{ result.strategy }}</p>
-        </div>
+    <main class="container">
+        <section class="card">
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <span class="metric-label">Monthly Payment (EMI)</span>
+                    <strong class="metric-value">₹{{ "{:,.2f}".format(result.monthly_payment) }}</strong>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Total Payment</span>
+                    <strong class="metric-value">₹{{ "{:,.2f}".format(result.total_payment) }}</strong>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Total Interest</span>
+                    <strong class="metric-value">₹{{ "{:,.2f}".format(result.total_interest) }}</strong>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">EMI-to-Income Ratio</span>
+                    <strong class="metric-value">
+                        {{ result.dti_percent }}%
+                        <span class="badge badge-{{ result.affordability_label.lower().replace(' ', '-') }}">
+                            {{ result.affordability_label }}
+                        </span>
+                    </strong>
+                </div>
+            </div>
 
-        <a href="/" class="back-btn">← Go Back</a>
+            <div class="breakdown-section">
+                <div class="breakdown-labels">
+                    <span>Principal ({{ result.principal_percent }}%)</span>
+                    <span>Interest ({{ result.interest_percent }}%)</span>
+                </div>
+                <div class="progress-bar" aria-label="Principal vs Interest ratio">
+                    <div class="progress-principal" style="width: {{ result.principal_percent }}%;"></div>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>Recommended Strategy: {{ result.strategy }}</h3>
+                <p>{{ result.advice }}</p>
+            </div>
+
+            {% if result.suggested_extra_payment > 0 and result.months_saved > 0 %}
+            <div class="acceleration-box">
+                <h3>Payoff Acceleration Opportunity</h3>
+                <p>
+                    Adding <strong>₹{{ "{:,.2f}".format(result.suggested_extra_payment) }}/month</strong>
+                    to your EMI could pay off your loan in <strong>{{ result.accelerated_months }} months</strong>
+                    (saving <strong>{{ result.months_saved }} month{% if result.months_saved != 1 %}s{% endif %}</strong>
+                    and <strong>₹{{ "{:,.2f}".format(result.interest_saved) }}</strong> in interest).
+                </p>
+            </div>
+            {% endif %}
+
+            {% if result.yearly_schedule %}
+            <div class="schedule-section">
+                <h3>Year-by-Year Amortization</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Year</th>
+                                <th>Principal Paid</th>
+                                <th>Interest Paid</th>
+                                <th>Remaining Balance</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in result.yearly_schedule %}
+                            <tr>
+                                <td>{{ row.year }}</td>
+                                <td>₹{{ "{:,.2f}".format(row.principal_paid) }}</td>
+                                <td>₹{{ "{:,.2f}".format(row.interest_paid) }}</td>
+                                <td>₹{{ "{:,.2f}".format(row.remaining_balance) }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            {% endif %}
+
+            <a href="/" class="back-btn">&larr; Plan Another Loan</a>
+        </section>
     </main>
 
     <footer>
-        <p>&copy; 2025 AI Loan Planner</p>
+        <p>&copy; 2026 AI Loan Planner</p>
     </footer>
 </body>
 </html>
